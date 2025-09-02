@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Predictions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Football Predictions</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('routes.logout') }}">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1>Get Your Predictions</h1>
+        <form id="prediction-form">
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="date" class="form-label">Date</label>
+                    <input type="date" class="form-control" id="date" name="date" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="league" class="form-label">League</label>
+                    <select class="form-select" id="league" name="league" required>
+                        <option selected>Choose...</option>
+                        <option value="Ligue 1">Ligue 1</option>
+                        <option value="Premier League">Premier League</option>
+                        <option value="Serie A">Serie A</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="bet_type" class="form-label">Bet Type</label>
+                    <select class="form-select" id="bet_type" name="bet_type" required>
+                        <option selected>Choose...</option>
+                        <option value="classic">Classic (1N2)</option>
+                        <option value="goal_nogoal">Goal/No Goal</option>
+                        <option value="over_under">Over/Under</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Get Predictions</button>
+        </form>
+
+        <div id="predictions" class="mt-5">
+            <!-- Predictions will be displayed here -->
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
